@@ -38,9 +38,43 @@ pip install -r requirements.txt
 
 ## Data Preparation
 
-### Annotation Format
+### Option 1: Download COCO Dataset (Recommended)
 
-Create a JSON file with annotations in the following format:
+The easiest way to get started is to download the COCO dataset, which includes cat annotations:
+
+```bash
+# Install pycocotools first (required for COCO)
+pip install pycocotools
+
+# On Windows, you may need:
+pip install pycocotools-windows
+
+# Or use conda:
+conda install -c conda-forge pycocotools
+
+# Download COCO dataset (100 images with cats)
+python download_dataset.py --dataset coco --max-images 100 --dataset-type val2017
+```
+
+This will:
+- Download images from COCO validation set
+- Extract cat annotations
+- Create `annotations.json` in the correct format
+- Organize everything in `./data/` directory
+
+**Full command options:**
+```bash
+python download_dataset.py \
+    --dataset coco \
+    --output-dir ./data \
+    --dataset-type val2017 \
+    --category cat \
+    --max-images 100
+```
+
+### Option 2: Manual Annotation Format
+
+If you have your own images, create a JSON file with annotations in this format:
 
 ```json
 [
@@ -57,16 +91,24 @@ Create a JSON file with annotations in the following format:
 
 Where `bboxes` are in pixel coordinates (absolute values, not normalized).
 
-### Example: Create Sample Annotations
+### Option 3: Create Annotations Template
 
-You can use the utility function to create a template:
+For existing images, create a template and annotate manually:
 
 ```python
 from utils import create_sample_annotations
 create_sample_annotations('annotations.json', num_samples=10)
 ```
 
-Then edit the file with your actual image paths and bounding boxes.
+Or use the alternative script:
+```bash
+python prepare_dataset_alternative.py --create-annotations --images-dir ./my_images
+```
+
+Then edit the file with your actual bounding boxes using annotation tools like:
+- [LabelImg](https://github.com/tzutalin/labelImg)
+- [CVAT](https://cvat.org/)
+- [Roboflow](https://roboflow.com/)
 
 ## Training
 

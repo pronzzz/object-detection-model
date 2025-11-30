@@ -15,6 +15,31 @@
 
 ## Data Preparation
 
+### Option 1: Download COCO Dataset (Easiest)
+
+The fastest way to get started is to download the COCO dataset:
+
+```bash
+# Install dependencies (if not already installed)
+pip install -r requirements.txt
+
+# Download 100 cat images with annotations
+python download_dataset.py --dataset coco --max-images 100
+```
+
+This automatically:
+- Downloads images from COCO validation set
+- Extracts cat bounding box annotations
+- Creates `annotations.json` in the correct format
+- Organizes everything in `./data/` directory
+
+**Or use the interactive setup:**
+```bash
+python setup_dataset.py
+```
+
+### Option 2: Use Your Own Images
+
 1. **Organize your images:**
    - Place all images in a directory (e.g., `./data/images/`)
    - Images can be in any common format (JPG, PNG, etc.)
@@ -37,12 +62,13 @@
    - `bboxes`: List of bounding boxes in **pixel coordinates** (not normalized)
    - Multiple boxes per image are supported
 
-3. **Example:**
-   ```python
-   from utils import create_sample_annotations
-   create_sample_annotations('annotations.json', num_samples=10)
-   # Then edit the file with your actual data
+3. **Create template:**
+   ```bash
+   python prepare_dataset_alternative.py --create-annotations --images-dir ./data/images
    ```
+   Then annotate using tools like [LabelImg](https://github.com/tzutalin/labelImg)
+
+**See DATASET_GUIDE.md for detailed instructions.**
 
 ## Training
 

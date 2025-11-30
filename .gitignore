@@ -20,7 +20,7 @@ wheels/
 .installed.cfg
 *.egg
 
-# Virtual Environment
+# Virtual environments
 venv/
 env/
 ENV/
@@ -32,6 +32,7 @@ ENV/
 *.swp
 *.swo
 *~
+.DS_Store
 
 # Jupyter Notebook
 .ipynb_checkpoints
@@ -39,35 +40,52 @@ ENV/
 # PyTorch
 *.pth
 *.pt
+checkpoints/
 *.ckpt
 
-# Data and checkpoints
+# Data
 data/
-checkpoints/
-visualizations/
-*.pth
-*.pt
+*.zip
+*.tar.gz
+*.tar
 
-# Logs
+# Logs and outputs
 logs/
 *.log
+runs/
+visualizations/
+outputs/
+
+# Model weights (large files)
+*.h5
+*.hdf5
+*.pb
+*.onnx
+
+# COCO dataset (if downloaded)
+cocodataset/
+annotations/
+images/
+
+# Environment variables
+.env
+.env.local
 
 # OS
-.DS_Store
 Thumbs.db
-
-# Project specific
-sample_annotations.json
-example_annotations.json
-test_images/
-*.jpg
-*.png
-*.jpeg
-!README.md
-!QUICKSTART.md
+.DS_Store
 
 # Temporary files
 *.tmp
+*.temp
 *.bak
-*.cache
+*.swp
+
+# Test files
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Documentation builds
+docs/_build/
 
