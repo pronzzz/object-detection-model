@@ -8,6 +8,8 @@ from typing import Dict, Tuple, List
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 from PIL import Image
+from pathlib import Path
+import json
 import torchvision.transforms as transforms
 
 
@@ -229,4 +231,45 @@ def create_sample_annotations(output_path: str, num_samples: int = 5):
     
     print(f'Created sample annotations file: {output_path}')
     print('Note: Update img_path and bboxes with your actual data')
+
+
+def create_annotations_from_directory(
+    images_dir: str,
+    output_file: str,
+    bbox_generator: str = 'manual'
+):
+    """
+    Create annotations file from a directory of images.
+    For bbox_generator='manual', creates empty bboxes that need to be filled.
+    """
+    images_path = Path(images_dir)
+    image_files = list(images_path.glob('*.jpg')) + list(images_path.glob('*.png'))
+    
+    annotations = []
+    for img_file in image_files:
+        # Load image to get dimensions
+        try:
+            img = Image.open(img_file)
+            w, h = img.size
+            
+            # Create placeholder annotation (needs manual annotation)
+            annotations.append({
+                'img_path': img_file.name,
+                'bboxes': []  # Empty - needs to be annotated manually or with annotation tool
+            })
+        except Exception as e:
+            print(f"Error processing {img_file}: {e}")
+    
+    with open(output_file, 'w') as f:
+        json.dump(annotations, f, indent=2)
+    
+    print(f"\\n✅ Created annotations file: {output_file}")
+    print(f"   Found {len(annotations)} images")
+    print(f"   ⚠️  Note: Bounding boxes are empty - you need to annotate them manually")
+    print(f"   Consider using tools like:")
+    print(f"   - LabelImg: https://github.com/tzutalin/labelImg")
+    print(f"   - CVAT: https://cvat.org/")
+    print(f"   - Roboflow: https://roboflow.com/")
+    
+    return annotations
 

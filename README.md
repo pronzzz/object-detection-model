@@ -278,3 +278,22 @@ This project is provided as-is for educational and research purposes.
 - Feature Pyramid Networks: Lin et al., "Feature Pyramid Networks for Object Detection" (CVPR 2017)
 - Generalized IoU: Rezatofighi et al., "Generalized Intersection over Union" (CVPR 2019)
 
+## Model Performance
+
+Sample performance metrics based on a preliminary training run:
+
+| Metric | Value |
+|--------|-------|
+| Mean IoU | 0.0000 |
+| Heatmap Accuracy | 1.0000 |
+| Mean MAE | 0.4247 |
+| Validation Loss | 0.9945 |
+
+*Note: These results are from a short training run (5 epochs) on a small subset of data (20 images). For production results, train on the full dataset for 50+ epochs.*
+
+### Visualizations
+
+Sample prediction showing bounding box regression (Green: Predicted, Red: Target):
+
+![Model Prediction](visualizations/pred_0000_iou_0.000.png)
+

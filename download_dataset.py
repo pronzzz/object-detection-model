@@ -67,9 +67,10 @@ def download_coco_dataset(
     # COCO dataset URLs
     base_url = "http://images.cocodataset.org"
     
-    # Annotation file
-    ann_file = f"annotations/instances_{dataset_type}.json"
-    ann_url = f"{base_url}/{ann_file}"
+    # Annotations zip file
+    ann_zip_file = "annotations/annotations_trainval2017.zip"
+    ann_url = f"{base_url}/{ann_zip_file}"
+    ann_zip_path = data_dir / "annotations_trainval2017.zip"
     ann_path = annotations_dir / f"instances_{dataset_type}.json"
     
     # Images zip file
@@ -77,10 +78,18 @@ def download_coco_dataset(
     images_url = f"{base_url}/{images_zip}"
     images_zip_path = data_dir / f"{dataset_type}.zip"
     
-    # Download annotation file
+    # Download and extract annotations
     if not ann_path.exists():
-        print(f"\nDownloading annotations...")
-        download_file(ann_url, str(ann_path), "Annotations")
+        print(f"\nDownloading annotations zip...")
+        download_file(ann_url, str(ann_zip_path), "Annotations Zip")
+        
+        print("Extracting annotations...")
+        import zipfile
+        with zipfile.ZipFile(ann_zip_path, 'r') as zip_ref:
+            zip_ref.extractall(data_dir)
+        
+        # Cleanup zip
+        os.remove(ann_zip_path)
     else:
         print(f"Annotations already exist: {ann_path}")
     

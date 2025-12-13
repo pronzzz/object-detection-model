@@ -4,6 +4,7 @@ Loss functions for object detection: IoU-based losses and combined detector loss
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+from typing import Dict
 try:
     import torchvision.ops as ops
     TORCHVISION_AVAILABLE = True
