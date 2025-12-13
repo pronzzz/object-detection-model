@@ -38,9 +38,9 @@ ENV/
 .ipynb_checkpoints
 
 # PyTorch
-*.pth
-*.pt
-checkpoints/
+# *.pth
+# *.pt
+# checkpoints/
 *.ckpt
 
 # Data
@@ -53,7 +53,7 @@ data/
 logs/
 *.log
 runs/
-visualizations/
+# visualizations/
 outputs/
 
 # Model weights (large files)
@@ -61,6 +61,9 @@ outputs/
 *.hdf5
 *.pb
 *.onnx
+
+# Allow best checkpoint
+!checkpoints/checkpoint_best.pth
 
 # COCO dataset (if downloaded)
 cocodataset/
